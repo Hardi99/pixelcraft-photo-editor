@@ -31,6 +31,7 @@ L'epic est la vision : il ne se teste pas directement. Il est découpé en neuf 
 | US1-1 | Étant donné un PNG ou un JPG de moins de 10 Mo, quand je le dépose, alors il remplit tout le format choisi sans être déformé (rogné au centre si les proportions diffèrent). | e2e |
 | US1-2 | Étant donné un fichier qui n'est pas une image, même renommé en `.png`, quand je le dépose, alors un message indique que seuls PNG et JPG sont acceptés et l'éditeur reste vide. | e2e |
 | US1-3 | Étant donné un fichier de plus de 10 Mo, quand je le dépose, alors un message indique la limite. | e2e |
+| US1-4 | « Nouvelle photo » vide l'éditeur sans erreur | e2e |
 
 ## US2 — Choisir le format de publication
 

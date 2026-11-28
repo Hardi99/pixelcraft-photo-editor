@@ -38,6 +38,18 @@ test.describe("US1 — Importer ma photo", () => {
 
     await expect(page.getByText(/Maximum : 10 MB/)).toBeVisible();
   });
+
+  test("US1-4 · « Nouvelle photo » vide l'éditeur sans erreur", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await importPhoto(page);
+  await addText(page, "Texte à effacer");
+  await page.getByRole("button", { name: "Nouvelle photo" }).click();
+  await expect(page.getByText("Déposez une photo ici")).toBeVisible();
+  expect(await editor(page, (s) => s.background)).toBeNull();
+  expect(await editor(page, (s) => s.texts)).toEqual([]);
+  expect(errors).toEqual([]);
+});
 });
 
 test.describe("US2 — Choisir le format de publication", () => {
