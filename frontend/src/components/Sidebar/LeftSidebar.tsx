@@ -49,8 +49,11 @@ export function LeftSidebar() {
 
   function startOver() {
     const { canvas, resetEditor } = useEditorStore.getState();
-    canvas?.remove(...canvas.getObjects());
-    canvas?.setBackgroundImage(null, canvas.renderAll.bind(canvas));
+    if (canvas) {
+      canvas.remove(...canvas.getObjects());
+      canvas.backgroundImage = undefined;
+      canvas.requestRenderAll();
+    }
     resetEditor();
   }
 
